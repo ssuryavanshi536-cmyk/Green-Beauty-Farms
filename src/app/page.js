@@ -11,7 +11,7 @@ const HERO_IMG = IMG(20)
 
 /* These three are not part of the img1–img30 set. Drop the files into
    /public/images with these names, or change the paths here. */
-const LOGO_IMG = '/images/logo11.jpg'
+const LOGO_IMG = '/images/logo11.png'
 const LAYOUT_IMG = '/images/site_layout.jpeg'
 const EXPRESSWAY_IMG = '/images/noida_express.png'
 
