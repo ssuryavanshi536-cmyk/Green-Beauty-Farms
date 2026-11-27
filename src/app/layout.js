@@ -5,7 +5,8 @@ const SITE_URL = 'https://www.farmhouseinnoida.com'
 // This page lives at a fixed path on the parent site, so the canonical is absolute
 // rather than '/' — metadataBase only covers relative URLs.
 const PAGE_URL = `${SITE_URL}/green-beauty-farm-house-in-sector-135-noida.php`
-const HERO_IMAGE = 'https://res.cloudinary.com/ezartvu7/image/upload/v1789642363/farmhouse_img.png'
+// Social platforms and Google need an absolute URL for share images.
+const HERO_IMAGE = `${SITE_URL}/images/img20.jpg`
 
 const TITLE = 'Farmhouse Plots for Sale in Noida | Green Beauty Farms'
 const DESCRIPTION =
@@ -141,7 +142,7 @@ export default function RootLayout({ children }) {
         </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="preload" as="image" href="/images/img20.jpg" />
         <link
           href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"

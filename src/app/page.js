@@ -2,60 +2,48 @@
 import { useState, useEffect, useRef } from 'react'
 import LeadModal, { hasSubmittedLead, sendLead } from '../components/LeadModal'
 
-/* ── Project imagery ──
-   Hero photo is intentionally left as it was. Everything else points at the
-   real project photography on Cloudinary. */
-const CLOUD = 'https://res.cloudinary.com/ezartvu7/image/upload'
+/* ── Project imagery (all local, served from /public/images) ──
+   Hero background: img20 only. Every other photo (img1–img30) is used once
+   or more below. */
+const IMG = (n) => `/images/img${n}.jpg`
 
-const HERO_IMG = `${CLOUD}/v1789642363/farmhouse_img.png`
-const img = () => HERO_IMG
+const HERO_IMG = IMG(20)
 
-// Master site layout (brochure plan)
-const LAYOUT_IMG = `https://res.cloudinary.com/ezartvu7/image/upload/v1789757281/GBF-LAYOUT.webp`
-
-// "Where you'll be" — expressway connectivity map
-const EXPRESSWAY_IMG = `${CLOUD}/v1789728165/exprway.png`
+/* These three are not part of the img1–img30 set. Drop the files into
+   /public/images with these names, or change the paths here. */
+const LOGO_IMG = '/images/logo11.jpg'
+const LAYOUT_IMG = '/images/site_layout.jpeg'
+const EXPRESSWAY_IMG = '/images/noida_express.png'
 
 // Moving carousel strip that sits under the hero
-const marqueeImages = [
-  `${CLOUD}/v1789728168/c4.jpg`,
-  `${CLOUD}/v1789728168/c3.jpg`,
-  `${CLOUD}/v1789728167/c1.jpg`,
-  `${CLOUD}/v1789728167/c6.jpg`,
-  `${CLOUD}/v1789728166/c2.jpg`,
-  `${CLOUD}/v1789728165/c5.jpg`,
-]
+const marqueeImages = [5, 6, 7, 8, 9, 10, 11, 12].map(IMG)
 
 // Section photography
-const PLOT_IMG = `${CLOUD}/v1789728169/img1.jpg`
-const FARMHOUSE_IMG = `${CLOUD}/v1789728169/img2.jpg`
-const PRICE_BANNER_IMG = `${CLOUD}/v1789728169/img3.jpg`
-const FAQ_IMG = `${CLOUD}/v1789728168/img4.jpg`
-const SEO_SECTION_BG = `${CLOUD}/v1789728167/img23.jpg`
+const PLOT_IMG = IMG(1)
+const FARMHOUSE_IMG = IMG(2)
+const PRICE_BANNER_IMG = IMG(3)
+const FAQ_IMG = IMG(4)
+const SEO_SECTION_BG = IMG(23)
 
 // Alt text doubles as an on-page SEO signal, so each slide names what it shows
 // in the language buyers actually search with.
 const gallerySlides = [
-  { src: `${CLOUD}/v1789728167/g1.jpg`, label: 'Farmhouse plots for sale in Noida — Green Beauty Farms' },
-  { src: `${CLOUD}/v1789728167/g2.jpg`, label: 'Green Beauty Farms farmhouse, Sector 135 Noida' },
-  { src: `${CLOUD}/v1789728166/g3.jpg`, label: 'Fenced farm land for sale in Noida' },
-  { src: `${CLOUD}/v1789728166/g4.jpg`, label: 'Luxury farmhouse for sale in Noida' },
-  { src: `${CLOUD}/v1789728166/g5.jpg`, label: 'Private pool at a Green Beauty farmhouse, Noida' },
-  { src: `${CLOUD}/v1789728165/g6.jpg`, label: 'Farmhouse plots in Noida with landscaped greenery' },
-  { src: `${CLOUD}/v1789728164/g7.jpg`, label: 'Farm house for sale in Noida — interiors' },
-  { src: `${CLOUD}/v1789728164/g8.jpg`, label: 'Green Beauty Farms Noida — community lawn' },
-  { src: `${CLOUD}/v1789728165/g9.jpg`, label: 'Farmhouse near Noida Expressway — entrance' },
-  { src: `${CLOUD}/v1789728165/g10.jpg`, label: 'Green Beauty farm house, Sector 135 Noida' },
-  { src: `${CLOUD}/v1789728164/g11.jpg`, label: 'Farmhouse land in Noida ready for construction' },
-  // Remaining project photos, added so none of the supplied images go unused.
-  { src: `${CLOUD}/v1789728169/img19.jpg`, label: 'Green Beauty Farms Noida Sector 135 — plot view' },
-  { src: `${CLOUD}/v1789728169/img18.jpg`, label: 'Farmland for sale in Noida — internal roads' },
-  { src: `${CLOUD}/v1789728168/img21.jpg`, label: 'Farmhouse for sale in Noida — shaded machan' },
-  { src: `${CLOUD}/v1789728168/img5.jpg`, label: 'Green Beauty farmhouse Noida — kitchen garden' },
-  { src: `${CLOUD}/v1789728168/img7.jpg`, label: 'Farm house plots in Noida — corner plot' },
-  { src: `${CLOUD}/v1789728168/img22.jpg`, label: 'Green Beauty Farms — clubhouse and party lawn' },
-  { src: `${CLOUD}/v1789728167/img23.jpg`, label: 'Farmhouse near Sector 135 Noida — tree-lined lane' },
-  { src: `${CLOUD}/v1789728166/img26.jpg`, label: 'Green Beauty Farms Noida — gated entry' },
+  { src: IMG(13), label: 'Farmhouse plots for sale in Noida — Green Beauty Farms' },
+  { src: IMG(14), label: 'Green Beauty Farms farmhouse, Sector 135 Noida' },
+  { src: IMG(15), label: 'Fenced farm land for sale in Noida' },
+  { src: IMG(16), label: 'Luxury farmhouse for sale in Noida' },
+  { src: IMG(17), label: 'Private pool at a Green Beauty farmhouse, Noida' },
+  { src: IMG(18), label: 'Farmland for sale in Noida — internal roads' },
+  { src: IMG(19), label: 'Green Beauty Farms Noida Sector 135 — plot view' },
+  { src: IMG(21), label: 'Farmhouse for sale in Noida — shaded machan' },
+  { src: IMG(22), label: 'Green Beauty Farms — clubhouse and party lawn' },
+  { src: IMG(24), label: 'Farmhouse plots in Noida with landscaped greenery' },
+  { src: IMG(25), label: 'Farm house for sale in Noida — interiors' },
+  { src: IMG(26), label: 'Green Beauty Farms Noida — gated entry' },
+  { src: IMG(27), label: 'Green Beauty Farms Noida — community lawn' },
+  { src: IMG(28), label: 'Farmhouse near Noida Expressway — entrance' },
+  { src: IMG(29), label: 'Green Beauty farm house, Sector 135 Noida' },
+  { src: IMG(30), label: 'Farmhouse land in Noida ready for construction' },
 ]
 
 /* ── Contact + pricing facts ── */
@@ -355,7 +343,7 @@ function Navbar({ onCTAClick }) {
         <div className="gutter mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-6 md:h-24">
           {/* Logo: larger and nudged in from the left edge */}
           <img
-            src="https://res.cloudinary.com/ezartvu7/image/upload/v1789641755/Farmhouse_logo.png"
+            src={LOGO_IMG}
             alt="Green Beauty Farms — farmhouse plots in Sector 135, Noida"
             className="ml-2 h-14 w-auto object-contain sm:ml-4 sm:h-16 md:ml-6 md:h-[72px]"
           />
@@ -435,7 +423,7 @@ export default function GreenBeautyFarmsPage() {
           block sits on an opaque white panel, and the form card floats on the
           photo below it. From lg up the original dark-overlay hero returns. */}
       <section id="overview" className="relative flex min-h-screen items-center pt-20 sm:pt-24 lg:pt-32">
-        <img src={img()} alt="Green Beauty Farms — farmhouse plots for sale in Noida, Sector 135" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={HERO_IMG} alt="Green Beauty Farms — farmhouse plots for sale in Noida, Sector 135" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-night-900/90 via-moss-900/65 to-moss-900/20 lg:block" />
         <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-6 py-8 lg:gap-10 lg:px-6 lg:py-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div className="mx-auto w-full max-w-xl bg-white/90 px-5 py-8 text-center backdrop-blur-sm sm:px-7 lg:mx-0 lg:max-w-xl lg:bg-transparent lg:p-0 lg:text-left lg:backdrop-blur-none">
@@ -835,7 +823,7 @@ export default function GreenBeautyFarmsPage() {
         <div className="gutter mx-auto max-w-6xl px-5 py-14 sm:px-6">
           <div className="mb-10 grid gap-10 sm:grid-cols-3">
             <div>
-              <img src="https://res.cloudinary.com/ezartvu7/image/upload/v1789641755/Farmhouse_logo.png" alt="Green Beauty Farms Noida logo" className="mb-4 h-16 w-auto object-contain" />
+              <img src={LOGO_IMG} alt="Green Beauty Farms Noida logo" className="mb-4 h-16 w-auto object-contain" />
               <p className="mb-5 text-sm leading-relaxed text-ink-400">Green Beauty Farms is a gated farmhouse plot and villa community in Sector 135 on the Noida Expressway, with a pool, landscaped greenery and 24×7 security.</p>
               <div className="flex gap-2.5">
                 <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex h-9 w-9 items-center justify-center rounded bg-[#25D366] text-white"><Icon.WhatsApp size={18} /></a>
